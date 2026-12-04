@@ -3,35 +3,29 @@ use std::{cmp::Ordering, io};
 use rand::Rng;
 
 fn main() {
-    println!("Guess the number!");
+    use std::io;
 
-    let secret_number = rand::thread_rng().gen_range(1..=100);
+fn main() {
 
-    println!("The secret number is: {secret_number}");
 
-    loop {
-        println!("Please input your guess");
-    
-        let mut guess = String::new();
-    
-        io::stdin()
-        .read_line(&mut guess)
-        .expect("Failed o read line");
-    
-        let guess : u32 = match guess.trim().parse() {
-            Ok(num) => num,
-            Err(_) => continue,
-        }; 
-    
-        println!("You guessed: {guess}");
-    
-        match guess.cmp(&secret_number) {
-            Ordering::Less => println!("Too small"),
-            Ordering::Greater => println!("Too big!"),
-            Ordering::Equal => {
-                println!("You win!");
-                break;
-            }
-        }
-    }
+    let arr = [1,2,3,4,5];
+
+    println!("Enter your index");
+
+
+    let mut input = String::new();
+
+    io::stdin()
+    .read_line(&mut input)
+    .expect("Failed to read line");
+
+    let index : usize = input
+    .trim()
+    .parse()
+    .expect("Index entered was not a number");
+
+    let elem = arr[index];
+
+    println!("The value of the element at index {index}, value : {elem}");
+}
 }
