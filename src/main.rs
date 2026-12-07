@@ -1,29 +1,17 @@
 fn main() {
+    let scale = 2;
+    let rect1 = Rectangle {
+        width: dbg!(30 * scale),
+        height: 30,
+    };
 
-    let mut s = String::from("Hello World");
+    println!("the rect is {:#?}" , rect1);
 
-    let a = &s[0..10];
-    let b= &s[..];
-    let c = &s;
-
-
-    let lit = "Hello world";
-    let a = &lit[0..6];
-    let a = &lit[0..6];
-    let a = &lit[..];
-    let a = &lit;
-
+    dbg!(&rect1);
 }
 
-fn first_word(s : &String) -> &str {
-
-    let bytes = s.as_bytes();
-
-    for (i , &item) in bytes.iter().enumerate() {
-        if item == b' ' {
-            return &s[..i];
-        }
-    }
-
-    &s[..]
+#[derive(Debug)]
+struct Rectangle {
+    width: u32,
+    height: u32,
 }
